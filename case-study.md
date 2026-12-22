@@ -112,6 +112,9 @@ The new test suite for this fix carries the real block from the transcript: on t
 With the fix applied to the live system on 11 October, the test went end to end: the circle answered, and its order
 reached the connected system.
 
+Part 4 of the series ["Reviewing the work of AI agents"](https://github.com/zerdastudio/ai-agent-review-case-studies/blob/main/part-4-more-readings-same-rule.md)
+re-reads one step of this bridge with twelve short AI reviews, after three rounds of critique.
+
 ## How it was built, in numbers
 
 The 947 catalogue entries on Circle Kingdom, from 110 notes:
