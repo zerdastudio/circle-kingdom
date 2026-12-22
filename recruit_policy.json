@@ -1,0 +1,64 @@
+{
+  "_comment": [
+    "La regola dei regni per il cerchio recruit. UN dato, DUE cancelli:",
+    "  1. reso all'Elder come slot (perche' non proponga l'impossibile);",
+    "  2. riletto da resolve_orders per-ordine e per-regno (perche' non passi comunque).",
+    "",
+    "'providers' e' un permesso, non una preferenza: un provider non elencato",
+    "qui non e' raggiungibile da quel regno, e ogni ordine verso di lui si",
+    "rifiuta. E' anche il modo di vietare un provider a un regno: si toglie",
+    "dalla lista, non si scrive una voce in 'denied'.",
+    "",
+    "'denied' e' per MODELLI rimossi per causa. 'revoke' e' una CONDIZIONE, mai",
+    "una data: una scadenza sarebbe un valore dedotto al posto di uno letto.",
+    "  catalog — torna proponibile se ricompare in una fetta FRESCA del catalogo",
+    "  credit  — torna proponibile se il credito del provider e' ripristinato",
+    "  never   — decisione del Re, non si revoca da se'",
+    "",
+    "'source': 'king' = scritta a mano. 'auto' = derivata dai codici di rimozione",
+    "il giorno che la derivazione esiste. Python appendera' le 'auto' e lasciera'",
+    "intatte le 'king': nessuna migrazione.",
+    "",
+    "'code' e' il MOTIVO DI RIMOZIONE dall'insieme chiuso di inspector.py",
+    "(MODEL_GONE, CREDIT_EXHAUSTED, DEPRECATED, UNAVAILABLE_HERE, FAILING,",
+    "POLICY_FREE): il cancello lo legge da qui, MAI riconosciuto dentro la",
+    "prosa di 'why'. 'why' resta la nota del Re, in prosa libera, per chi",
+    "rilegge — il codice e' per la macchina, 'why' e' per l'uomo (voce 119).",
+    "",
+    "Un regno assente da questo file, o con 'denied' assente/vuoto/malformato,",
+    "non vieta NESSUN modello in piu' — stesso significato dell'assenza di",
+    "'providers': permesso assente = nessun vincolo in piu', mai 'vieta",
+    "tutto'. Il cancello e' fail-open come ogni altro accessorio della",
+    "riunione (voce 118, chiusa il 31/08 — resolve_orders legge 'denied')."
+  ],
+
+  "k1": {
+    "providers": ["deepseek", "openrouter", "mistral", "gemini", "groq", "dashscope", "openai", "anthropic"],
+    "note": "K1: paid models only.",
+    "denied": [
+      {
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "why": "MODEL_GONE 24/07 — ritirato senza flag dal provider",
+        "code": "MODEL_GONE",
+        "revoke": "catalog",
+        "source": "king"
+      }
+    ]
+  },
+
+  "k2": {
+    "providers": ["anthropic", "openai", "google", "deepseek", "mistral", "openrouter", "cohere"],
+    "note": "K2 e' tutto pay.",
+    "denied": [
+      {
+        "provider": "openrouter",
+        "model": "openai/gpt-oss-120b:free",
+        "why": "POLICY_FREE 12/08 — modello free, K2 e' tutto pay",
+        "code": "POLICY_FREE",
+        "revoke": "never",
+        "source": "king"
+      }
+    ]
+  }
+}
