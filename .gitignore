@@ -1,0 +1,8 @@
+# Your keys: the files the README asks you to copy from the examples.
+.env.k2
+.env.k2models
+
+# What the engine and the tests write.
+data2/
+elder/
+__pycache__/
